@@ -17,17 +17,17 @@ class GildedRose {
 
     public void updateQuality() {
         for (Item item : items) {
-            if (item.name.equals(SULFURAS)) {
+            if (isSulfuras(item)) {
                 continue;
             }
 
-            if (item.name.equals(AGED_BRIE)) {
+            if (isAgedBrie(item)) {
                 increaseQuality(item, 1);
-                if (item.sellIn <= 0) {
+                if (isOnOrPastSellByDate(item)) {
                     increaseQuality(item, 1);
                 }
-            } else if (item.name.equals(BACKSTAGE_PASS)) {
-                if (item.sellIn <= 0) {
+            } else if (isBackstagePass(item)) {
+                if (isOnOrPastSellByDate(item)) {
                     item.quality = 0;
                 } else {
                     increaseQuality(item, 1);
@@ -39,9 +39,9 @@ class GildedRose {
                     }
                 }
             } else {
-                int loss = item.name.startsWith(CONJURED_PREFIX) ? 2 : 1;
+                int loss = isConjured(item) ? 2 : 1;
                 decreaseQuality(item, loss);
-                if (item.sellIn <= 0) {
+                if (isOnOrPastSellByDate(item)) {
                     decreaseQuality(item, loss);
                 }
             }
@@ -56,5 +56,25 @@ class GildedRose {
 
     private void decreaseQuality(Item item, int amount) {
         item.quality = Math.max(0, item.quality - amount);
+    }
+
+    private static boolean isAgedBrie(Item item) {
+        return item.name.equals(AGED_BRIE);
+    }
+
+    private static boolean isBackstagePass(Item item) {
+        return item.name.equals(BACKSTAGE_PASS);
+    }
+
+    private static boolean isSulfuras(Item item) {
+        return item.name.equals(SULFURAS);
+    }
+
+    private static boolean isConjured(Item item) {
+        return item.name.startsWith(CONJURED_PREFIX);
+    }
+
+    private static boolean isOnOrPastSellByDate(Item item) {
+        return item.sellIn <= 0;
     }
 }
