@@ -7,6 +7,9 @@ class GildedRose {
     private static final String BACKSTAGE_PASS = "Backstage passes to a TAFKAL80ETC concert";
     private static final String SULFURAS = "Sulfuras, Hand of Ragnaros";
     private static final String CONJURED_PREFIX = "Conjured ";
+    private static final int MAX_QUALITY = 50;
+    private static final int BACKSTAGE_PASS_DOUBLE_QUALITY_DAYS = 11;
+    private static final int BACKSTAGE_PASS_TRIPLE_QUALITY_DAYS = 6;
 
     public GildedRose(Item[] items) {
         this.items = items;
@@ -28,10 +31,10 @@ class GildedRose {
                     item.quality = 0;
                 } else {
                     increaseQuality(item, 1);
-                    if (item.sellIn <= 10) {
+                    if (item.sellIn < BACKSTAGE_PASS_DOUBLE_QUALITY_DAYS) {
                         increaseQuality(item, 1);
                     }
-                    if (item.sellIn <= 5) {
+                    if (item.sellIn < BACKSTAGE_PASS_TRIPLE_QUALITY_DAYS) {
                         increaseQuality(item, 1);
                     }
                 }
@@ -48,7 +51,7 @@ class GildedRose {
     }
 
     private void increaseQuality(Item item, int amount) {
-        item.quality = Math.min(50, item.quality + amount);
+        item.quality = Math.min(MAX_QUALITY, item.quality + amount);
     }
 
     private void decreaseQuality(Item item, int amount) {
